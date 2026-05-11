@@ -1,0 +1,75 @@
+import math
+
+def triangle_calculator():
+    print("--- Triangle Side Calculator ---")
+    print("1. Right-Angled Triangle")
+    print("2. Isosceles Triangle")
+    print("3. Equilateral Triangle")
+    
+    main_choice = input("\nSelect triangle type (1 or 2 or 3): ")
+
+#User can decide between the different triangles
+
+    if main_choice == '1':
+        print("\n--- Right-Angled (Pythagorean Theorem) ---")
+        print("1. Find Hypotenuse (c)")
+        print("2. Find a shorter side ('a' or 'b')")
+        
+        choice = input("\nEnter 1 or 2: ")
+
+        if choice == '1':
+            side_a = float(input("Enter length of side a: "))
+            side_b = float(input("Enter length of side b: "))
+            hypotenuse = math.sqrt(side_a**2 + side_b**2)
+            print(f"\nThe hypotenuse (side c) is: {round(hypotenuse, 2)}")
+
+        elif choice == '2':
+            hypotenuse = float(input("Enter length of the hypotenuse (c): "))
+            side_b = float(input("Enter the other known side: "))
+            
+            if hypotenuse <= side_b:
+                print("\nError: The hypotenuse must be the longest side!")
+            else:
+                side_a = math.sqrt(hypotenuse**2 - side_b**2)
+                print(f"\nThe missing side is: {round(side_a, 2)}")
+
+#logic for the right angled triangle
+
+    elif main_choice == '2':
+        print("\n--- Isosceles Triangle ---")
+        print("1. Find the Base (needs Leg and Height)")
+        print("2. Find the Leg (needs Base and Height)")
+        
+        choice = input("\nEnter 1 or 2: ")
+
+        if choice == '1':
+            leg = float(input("Enter length of the equal legs: "))
+            height = float(input("Enter the height: "))
+            if height >= leg:
+                print("\nError: Height cannot be longer than the leg!")
+            else:
+                # b = 2 * sqrt(leg^2 - height^2)
+                base = 2 * math.sqrt(leg**2 - height**2)
+                print(f"\nThe length of the base is: {round(base, 2)}")
+
+        elif choice == '2':
+            base = float(input("Enter length of the base: "))
+            height = float(input("Enter the height: "))
+            # leg = sqrt((base/2)^2 + height^2)
+            leg = math.sqrt((base/2)**2 + height**2)
+            print(f"\nThe length of each equal leg is: {round(leg, 2)}")
+
+#logic for the 2nd triagles type, which is the Isosceles Triangle.
+
+    elif main_choice == '3':
+      print('Since All 3 sides are the same, you just need a single side, which you should know, to get the other sides! So the sides are exactly the same length!')
+
+#logic for the 3rd triangle - since all three sides are the same, you don't need to have much logic behind it ;)
+
+    else:
+        print("Invalid choice. Please run the program again.")
+
+#errror message, if there is something wrong
+
+if __name__ == "__main__":
+    triangle_calculator()
